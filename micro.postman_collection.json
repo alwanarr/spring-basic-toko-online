@@ -1,0 +1,419 @@
+{
+	"info": {
+		"_postman_id": "8e85ba82-c259-47cd-9513-4d026471339b",
+		"name": "micro",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "18392924"
+	},
+	"item": [
+		{
+			"name": "create category",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\" : \"test-category-1\",\r\n    \"description\" : \"test-description\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{gateway_url}}api/categories",
+					"host": [
+						"{{gateway_url}}api"
+					],
+					"path": [
+						"categories"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Category",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{gateway_url}}/api/categories?name=Home%20%26%20Living",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"api",
+						"categories"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "Home%20%26%20Living"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "product",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{gateway_url}}/api/products?inStockOnly=true&size=5&page=1",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"api",
+						"products"
+					],
+					"query": [
+						{
+							"key": "categoryId",
+							"value": "2",
+							"disabled": true
+						},
+						{
+							"key": "minPrice",
+							"value": "100000",
+							"disabled": true
+						},
+						{
+							"key": "maxPrice",
+							"value": "500000",
+							"disabled": true
+						},
+						{
+							"key": "inStockOnly",
+							"value": "true"
+						},
+						{
+							"key": "size",
+							"value": "5"
+						},
+						{
+							"key": "page",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "single product",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{gateway_url}}/api/products/1",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Product",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"categoryId\": 1,\r\n    \"sku\": null,\r\n    \"name\": \"Wireless Mouse\",\r\n    \"description\": \"Ergonomic wireless mouse with USB receiver\",\r\n    \"price\": -150000,\r\n    \"stockQuantity\": 50,\r\n    \"minStockLevel\": 10,\r\n    \"imageUrl\": \"https://example.com/image.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{gateway_url}}/api/products",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"api",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "order",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{gateway_url}}/orders/api/v1/orders/top-selling-products?period=30&limit=5",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"orders",
+						"api",
+						"v1",
+						"orders",
+						"top-selling-products"
+					],
+					"query": [
+						{
+							"key": "period",
+							"value": "30"
+						},
+						{
+							"key": "limit",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "customer order",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{gateway_url}}/orders/api/v1/orders/customer/3?status=DELIVERED",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"orders",
+						"api",
+						"v1",
+						"orders",
+						"customer",
+						"3"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "DELIVERED"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "top selling by revenue",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{gateway_url}}/api/products/top-selling-by-revenue?period=30&limit=10",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"top-selling-by-revenue"
+					],
+					"query": [
+						{
+							"key": "period",
+							"value": "30"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "validate stock",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"items\" : [\r\n        {\r\n            \"productId\" : 1,\r\n            \"quantity\" : 1\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{gateway_url}}/api/products/validate-stock",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"validate-stock"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reserve stock",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"items\" : [\r\n        {\r\n            \"productId\" : 1,\r\n            \"quantity\" : 1\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{gateway_url}}/api/products/reserve-stock",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"reserve-stock"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "decrese stock",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"items\" : [\r\n        {\r\n            \"productId\" : 1,\r\n            \"quantity\" : 1\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{gateway_url}}/api/products/decrease-stock",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"decrease-stock"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "increase stock",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Con",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"items\" : [\r\n        {\r\n            \"productId\" : 1,\r\n            \"quantity\" : 1\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{gateway_url}}/api/products/increase-stock",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"api",
+						"products",
+						"increase-stock"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create order",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"customerId\": 1,\r\n  \"items\": [\r\n    {\r\n      \"productId\": 1,\r\n      \"quantity\": 2\r\n    },\r\n    {\r\n      \"productId\": 2,\r\n      \"quantity\": 1\r\n    }\r\n  ],\r\n  \"shippingAddress\": \"Jl. Contoh Alamat No. 123, Kota Contoh, Indonesia\",\r\n  \"paymentMethod\": \"CREDIT_CARD\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{gateway_url}}/orders/api/v1/orders",
+					"host": [
+						"{{gateway_url}}"
+					],
+					"path": [
+						"orders",
+						"api",
+						"v1",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "gateway_url",
+			"value": ""
+		}
+	]
+}
